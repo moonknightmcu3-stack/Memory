@@ -301,7 +301,7 @@
       item.setAttribute('role', 'listitem');
 
       const img = document.createElement('img');
-      img.src = 'assets/' + filename;
+      img.src = filename;
       img.alt = 'A cherished memory of Najiba';
       img.loading = 'lazy';
       img.dataset.index = String(index);
