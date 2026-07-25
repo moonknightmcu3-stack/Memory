@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="In loving memory of Najiba Ahmed — a peaceful, cinematic space for remembrance.">
+  <meta name="theme-color" content="#0a0a0d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+  <title>In Loving Memory of Najiba Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOADING SCREEN ================= -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loading-content">
+      <span class="loading-glow"></span>
+      <p class="loading-text">Loading Memories<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+  </div>
+
+  <!-- ================= BACKGROUND ATMOSPHERE ================= -->
+  <div id="bg-atmosphere" aria-hidden="true">
+    <canvas id="stars-canvas"></canvas>
+    <div class="bg-glow bg-glow--one"></div>
+    <div class="bg-glow bg-glow--two"></div>
+  </div>
+
+  <!-- ================= CUSTOM CURSOR (desktop only) ================= -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+
+  <!-- ================= SCROLL PROGRESS ================= -->
+  <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header id="site-header">
+    <nav id="main-nav" aria-label="Primary">
+      <a href="#hero" class="nav-logo">Memory</a>
+
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#hero" class="nav-link" data-section="hero">Home</a></li>
+        <li><a href="#story" class="nav-link" data-section="story">Story</a></li>
+        <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+        <li><a href="#letter" class="nav-link" data-section="letter">Letter</a></li>
+        <li><a href="#quotes" class="nav-link" data-section="quotes">Quotes</a></li>
+        <li><a href="#music" class="nav-link" data-section="music">Music</a></li>
+        <li><a href="#footer" class="nav-link" data-section="footer">Footer</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="section hero" aria-label="Hero">
+      <div class="hero-inner">
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-glow" aria-hidden="true"></div>
+          <div class="hero-portrait-frame">
+            <img
+              id="profile-image"
+              src="assets/profile.jpg"
+              alt="Portrait of Najiba Ahmed"
+              loading="eager"
+              onerror="this.closest('.hero-portrait-frame').classList.add('img-missing'); this.remove();"
+            >
+            <div class="portrait-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 100 100" width="46%" height="46%"><path fill="currentColor" d="M50 52c12 0 22-10 22-23S62 6 50 6 28 16 28 29s10 23 22 23zm0 8c-18 0-38 9-38 24v10h76V84c0-15-20-24-38-24z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="hero-name">Najiba Ahmed</h1>
+
+        <p class="hero-dates">
+          <time datetime="2008-04-28">28 April 2008</time>
+          <span class="hero-dates-sep" aria-hidden="true">—</span>
+          <time datetime="2025-03-12">12 March 2025</time>
+        </p>
+
+        <p class="hero-quote">&ldquo;You may be gone from sight, but never from the heart.&rdquo;</p>
+
+        <p class="hero-dedication">Dedicated with love by <span>Mezbha Uddin Fahim</span></p>
+
+        <a href="#counter" class="hero-scroll-hint" aria-label="Scroll to explore">
+          <span class="scroll-arrow"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= DAYS SINCE COUNTER ================= -->
+    <section id="counter" class="section counter-section" aria-labelledby="counter-heading">
+      <h2 id="counter-heading" class="section-title reveal">Time Apart, Love Unchanged</h2>
+      <p class="section-subtitle reveal">Since the 12th of March, 2025</p>
+
+      <div class="counter-grid reveal" role="group" aria-label="Time elapsed since passing">
+        <div class="counter-card">
+          <span class="counter-value" id="count-years" data-unit="years">0</span>
+          <span class="counter-label">Years</span>
+        </div>
+        <div class="counter-card">
+          <span class="counter-value" id="count-months" data-unit="months">0</span>
+          <span class="counter-label">Months</span>
+        </div>
+        <div class="counter-card">
+          <span class="counter-value" id="count-days" data-unit="days">0</span>
+          <span class="counter-label">Days</span>
+        </div>
+        <div class="counter-card">
+          <span class="counter-value" id="count-hours" data-unit="hours">0</span>
+          <span class="counter-label">Hours</span>
+        </div>
+        <div class="counter-card">
+          <span class="counter-value" id="count-minutes" data-unit="minutes">0</span>
+          <span class="counter-label">Minutes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OUR STORY / TIMELINE ================= -->
+    <section id="story" class="section story-section" aria-labelledby="story-heading">
+      <h2 id="story-heading" class="section-title reveal">Our Story</h2>
+      <p class="section-subtitle reveal">Moments gathered gently, remembered with love</p>
+      <p class="section-note reveal">The memories below are written as commemorative storytelling, in her spirit and memory.</p>
+
+      <div class="timeline" id="timeline">
+
+        <article class="timeline-card reveal" data-side="left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory1.jpg" alt="An early memory of Najiba" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Childhood</p>
+            <h3 class="timeline-title">A Bright Beginning</h3>
+            <p class="timeline-text">Even as a child, she carried a quiet curiosity about the world — the kind that made ordinary afternoons feel like small adventures.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory2.jpg" alt="A memory of laughter" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Growing Up</p>
+            <h3 class="timeline-title">The Sound of Her Laugh</h3>
+            <p class="timeline-text">Those who knew her often say the same thing — her laugh had a way of making a room feel lighter, even on ordinary days.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory3.jpg" alt="A memory of kindness" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">A Gentle Heart</p>
+            <h3 class="timeline-title">Kindness, Quietly Given</h3>
+            <p class="timeline-text">She had a habit of noticing people others overlooked, offering warmth without ever expecting anything back.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory4.jpg" alt="A memory of small joys" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Simple Joys</p>
+            <h3 class="timeline-title">Finding Beauty in Small Things</h3>
+            <p class="timeline-text">A quiet evening, a favourite song, a shared cup of tea — she found meaning in the small, unhurried moments of life.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory5.jpg" alt="A memory of dreams and hopes" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Dreams</p>
+            <h3 class="timeline-title">A Heart Full of Hope</h3>
+            <p class="timeline-text">She spoke of the future gently but hopefully, holding onto small dreams the way one holds onto something precious.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory6.jpg" alt="A memory of connection with loved ones" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Together</p>
+            <h3 class="timeline-title">The People She Loved</h3>
+            <p class="timeline-text">Family and friends remember her as someone who showed up — present, attentive, and genuinely glad to be there.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory7.jpg" alt="A memory of quiet strength" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Quiet Strength</p>
+            <h3 class="timeline-title">Grace Through Difficulty</h3>
+            <p class="timeline-text">Even in harder seasons, she carried herself with a calm strength that quietly reassured everyone around her.</p>
+          </div>
+        </article>
+
+        <article class="timeline-card reveal" data-side="right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card-inner">
+            <figure class="timeline-figure">
+              <img src="assets/memory8.jpg" alt="A memory that remains" loading="lazy" onerror="this.closest('figure').remove();">
+            </figure>
+            <p class="timeline-date">Forever</p>
+            <h3 class="timeline-title">A Presence That Remains</h3>
+            <p class="timeline-text">Though she is no longer here, her warmth continues in the people who loved her — carried forward, quietly and always.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= MEMORY GALLERY ================= -->
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="section-title reveal">Memory Gallery</h2>
+      <p class="section-subtitle reveal">A collection of moments, held gently</p>
+
+      <div class="gallery-grid" id="gallery-grid" role="list">
+        <!-- Populated via script.js for lazy loading + graceful missing-image handling -->
+      </div>
+    </section>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer" hidden>
+      <button id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close viewer">&times;</button>
+      <button id="lightbox-prev" class="lightbox-btn lightbox-prev" aria-label="Previous memory">&#8249;</button>
+      <img id="lightbox-image" src="" alt="">
+      <button id="lightbox-next" class="lightbox-btn lightbox-next" aria-label="Next memory">&#8250;</button>
+    </div>
+
+    <!-- ================= LETTER SECTION ================= -->
+    <section id="letter" class="section letter-section" aria-labelledby="letter-heading">
+      <h2 id="letter-heading" class="section-title reveal">A Letter for You</h2>
+
+      <div class="letter-paper reveal">
+        <p>Dear Najiba,</p>
+        <p>It has been some time now, and yet so much still reminds us of you — a song, a colour, a quiet afternoon. We wanted to write this not out of sorrow, but out of gratitude for having known you at all.</p>
+        <p>You had a way of making people feel seen. A small kindness, a patient ear, a laugh at just the right moment — these are the things we carry with us now, more than we ever expected to.</p>
+        <p>We won't pretend the distance doesn't ache sometimes. But we've learned that love like yours doesn't simply end. It changes shape, settles quietly into memory, and stays.</p>
+        <p>So we choose to remember gently — the good mornings, the easy laughter, the way you cared without being asked. Wherever you are, we hope it is peaceful, and we hope you know you are still loved, every single day.</p>
+        <p>With all our love,<br>Those who remember you</p>
+      </div>
+    </section>
+
+    <!-- ================= QUOTES SECTION ================= -->
+    <section id="quotes" class="section quotes-section" aria-labelledby="quotes-heading">
+      <h2 id="quotes-heading" class="section-title reveal">Words of Remembrance</h2>
+
+      <div class="quotes-carousel" id="quotes-carousel">
+        <blockquote class="quote-card">Some people leave footprints on the heart that time is never able to erase.</blockquote>
+        <blockquote class="quote-card">Love doesn't end with goodbye — it simply learns to live in memory.</blockquote>
+        <blockquote class="quote-card">She is not gone from us; she has only gone ahead.</blockquote>
+        <blockquote class="quote-card">To be loved deeply gives strength; to have loved deeply gives courage that never fades.</blockquote>
+        <blockquote class="quote-card">Grief is love with nowhere left to go, so it stays here, quietly, with us.</blockquote>
+        <blockquote class="quote-card">What we remember with love, we never truly lose.</blockquote>
+        <blockquote class="quote-card">Her light didn't go out — it simply became part of ours.</blockquote>
+        <blockquote class="quote-card">Some souls leave, but their warmth never quite does.</blockquote>
+        <blockquote class="quote-card">Every memory of her is a small, quiet gift we get to keep.</blockquote>
+        <blockquote class="quote-card">She taught us that love remembered is love that never really leaves.</blockquote>
+      </div>
+
+      <div class="quotes-dots" id="quotes-dots" role="tablist" aria-label="Quote selector"></div>
+    </section>
+
+    <!-- ================= MEMORY WALL ================= -->
+    <section id="memory-wall" class="section memory-wall-section" aria-label="Memory Wall">
+      <div class="memory-wall" id="memory-wall" aria-hidden="true">
+        <span class="floating-word">Loved</span>
+        <span class="floating-word">Missed</span>
+        <span class="floating-word">Remembered</span>
+        <span class="floating-word">Cherished</span>
+        <span class="floating-word">Forever</span>
+        <span class="floating-word">Gentle</span>
+        <span class="floating-word">Peaceful</span>
+      </div>
+    </section>
+
+    <!-- ================= MUSIC SECTION ================= -->
+    <section id="music" class="section music-section" aria-labelledby="music-heading">
+      <h2 id="music-heading" class="section-title reveal">A Song for Her</h2>
+
+      <div class="music-card reveal" id="music-card">
+        <audio id="audio-player" src="assets/music.mp3" preload="metadata"></audio>
+
+        <div id="music-available">
+          <button id="play-pause-btn" class="music-play-btn" aria-label="Play music">
+            <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="22" height="22" hidden><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+
+          <div class="music-controls">
+            <div class="music-progress-wrap">
+              <input type="range" id="music-progress" value="0" min="0" max="100" step="0.1" aria-label="Seek">
+            </div>
+            <div class="music-meta">
+              <span id="music-current-time">0:00</span>
+              <div class="music-volume-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3z"/></svg>
+                <input type="range" id="music-volume" value="80" min="0" max="100" aria-label="Volume">
+              </div>
+              <span id="music-duration">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="music-unavailable" class="music-unavailable-msg" hidden>Music can be added later.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p class="footer-title">In Loving Memory of<br><span>Najiba Ahmed</span></p>
+    <p class="footer-subtitle">Forever remembered.<br>Forever loved.</p>
+    <p class="footer-credit">
+      <svg class="footer-heart" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2 5 5.4 5c2 0 3.3 1 4.6 2.6C11.3 6 12.6 5 14.6 5 18 5 19.6 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+      Made with love by Mezbha Uddin Fahim
+    </p>
+    <p class="footer-year" id="footer-year"></p>
+  </footer>
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 5l-7 7h4v7h6v-7h4z"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
